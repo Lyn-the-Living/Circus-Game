@@ -223,12 +223,6 @@ body {
     opacity: 1;
 }
 
-#forestmusic {
-    z-index: 4;
-    cursor: default;
-    pointer-events: none;
-}
-
 
 
 #fortunecloseup {
