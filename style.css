@@ -212,6 +212,16 @@ body {
     transform: translate(-58%, -30%);
 }
 
+#forestmusic,
+#forestlight {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    opacity: 1;
+}
 #forestmusic {
     position: absolute;
     left: 0;
