@@ -215,22 +215,6 @@ body {
 #forestmusic,
 #forestlight {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-    pointer-events: none;
-    opacity: 1;
-}
-
-#forestmusic {
-    z-index: 4;
-    cursor: default;
-    pointer-events: none;
-}
-
-#forestlight {
-    position: absolute;
     z-index: 3;
     cursor: default;
     pointer-events: none;
@@ -246,6 +230,7 @@ body {
     transform: none;
     object-fit: fill;
 }
+
 
 #fortunecloseup {
     overflow: hidden;
