@@ -214,21 +214,23 @@ body {
 
 #forestmusic,
 #forestlight {
-    position: absolute;
-    z-index: 3;
-    cursor: default;
-    pointer-events: none;
-    touch-action: none;
-    user-select: none;
-    touch-action: none;
-    user-select: none;
-    width: 100%;
-    height: 100%;
-    inset: auto;
-    left: -35%;
-    top: 8%;
-    transform: none;
-    object-fit: fill;
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: fill;
+ pointer-events: none;
+ z-index: 3;
+}
+
+#forestmusic {
+ left: -35%;
+ top: 8%;
+}
+
+#forestlight {
+ left: -35%;
+ top: 8%;
 }
 
 
