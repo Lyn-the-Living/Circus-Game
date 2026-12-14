@@ -86,9 +86,6 @@ const backButton = document.getElementById("backbutton");
 const postTreeDialogueBox = document.getElementById("posttreedialoguebox");
 const forestHitbox = document.getElementById("foresthitbox");
 
-forestLight.style.left = "-35%";
-forestLight.style.top = "8%";
-
 const postTreeDialogueLines = [
     { text: "Ian: That could have killed us!", color: "#b8c8d8" },
     { text: "Tatia: Mashallah, brother.", color: "#c49bd1" },
