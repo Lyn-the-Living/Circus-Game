@@ -1,0 +1,450 @@
+body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#gamecontainer {
+    position: relative;
+    width: min(100vw, 177.7778vh);
+    height: min(100vh, 56.25vw);
+    aspect-ratio: 16 / 9;
+}
+
+.scene {
+    position: relative;
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.scene.active {
+    display: block;
+}
+
+.scene > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+#playbutton {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: 68%;
+    transform: translate(-50%, -50%);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#playbutton img,
+#drivevideo,
+#treefallvideo {
+    width: 100%;
+    height: 100%;
+}
+
+#drivevideo,
+#treefallvideo {
+    display: block;
+    object-fit: contain;
+}
+
+#skipbutton,
+#backbutton {
+    position: absolute;
+    bottom: 2%;
+    z-index: 10;
+    width: clamp(28px, 3vw, 40px);
+    aspect-ratio: 1;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#skipbutton {
+    right: 2%;
+}
+
+#backbutton {
+    left: 2%;
+}
+
+#skipbutton span,
+#backbutton span {
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+}
+
+#skipbutton span {
+    left: 50%;
+    border-top: clamp(5px, 0.7vw, 9px) solid transparent;
+    border-bottom: clamp(5px, 0.7vw, 9px) solid transparent;
+    border-left: clamp(8px, 1vw, 13px) solid #9f1d20;
+    transform: translate(-20%, -50%);
+}
+
+#skipbutton span::before,
+#backbutton span::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: clamp(12px, 2vw, 24px);
+    height: clamp(7px, 0.65vw, 9px);
+    background: #9f1d20;
+    transform: translateY(-50%);
+}
+
+#skipbutton span::before {
+    right: clamp(8px, 0.9vw, 14px);
+}
+
+#backbutton span {
+    left: 50%;
+    border-top: clamp(5px, 0.7vw, 9px) solid transparent;
+    border-bottom: clamp(5px, 0.7vw, 9px) solid transparent;
+    border-right: clamp(8px, 1vw, 13px) solid #9f1d20;
+    transform: translate(-80%, -50%);
+}
+
+#backbutton span::before {
+    left: clamp(8px, 0.9vw, 14px);
+}
+
+#skipbutton:hover span {
+    border-left-color: #d4af37;
+}
+
+#backbutton:hover span {
+    border-right-color: #d4af37;
+}
+
+#skipbutton:hover span::before,
+#backbutton:hover span::before {
+    background: #d4af37;
+}
+
+#skipbutton[hidden],
+#backbutton[hidden] {
+    display: none;
+}
+
+#dialoguebox,
+.dialoguebox {
+    position: absolute;
+    left: 5%;
+    bottom: 1.5%;
+    width: 90%;
+    height: 6.5%;
+    box-sizing: border-box;
+    padding: 0.8% 1.5%;
+    color: #b8c8d8;
+    background: transparent;
+    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
+    font-size: clamp(18px, 2vw, 36px);
+    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    outline: none;
+    overflow: auto;
+    cursor: text;
+}
+
+#tatiadialoguebox,
+#tatia2dialoguebox,
+#charactertatiadialogue {
+    color: #c49bd1;
+}
+
+#posttreedialoguebox {
+    color: #b8c8d8;
+}
+
+#dialoguebox.long-dialogue,
+#posttreedialoguebox.long-dialogue {
+    height: 12%;
+    bottom: 1%;
+    font-size: clamp(12px, 1.15vw, 20px);
+    line-height: 1.12;
+    white-space: normal;
+    overflow: visible;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+#forestpath > img:first-child {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+#carousellight {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+#fortunelight {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    transform: translate(-58%, -30%);
+}
+
+#forestmusic,
+#forestlight {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    opacity: 1;
+}
+
+#forestmusic {
+    z-index: 4;
+    cursor: default;
+    pointer-events: none;
+}
+
+#forestlight {
+    position: absolute;
+    z-index: 3;
+    cursor: default;
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+    touch-action: none;
+    user-select: none;
+    width: 100%;
+    height: 100%;
+    inset: auto;
+    left: -35%;
+    top: 8%;
+    transform: none;
+    object-fit: fill;
+}
+
+
+#fortunecloseup {
+    overflow: hidden;
+}
+
+#carousel img:first-child {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#fortunecloseup img:first-child {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#fortuneticket {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    width: 100%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 10px rgba(255, 220, 110, 0.55))
+        drop-shadow(0 0 24px rgba(255, 205, 70, 0.35));
+}
+
+#carouselhidden {
+    overflow: hidden;
+}
+
+.shfound {
+    position: absolute;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    visibility: hidden;
+    display: block;
+}
+
+.shfound.visible {
+    visibility: visible;
+}
+
+.shfound1,
+.shfound2,
+.shfound3,
+.shfound4 {
+    left: 0;
+    top: 0;
+}
+
+.shfound1 {
+    visibility: hidden;
+}
+
+.shfound1.visible {
+    visibility: visible;
+}
+
+.smallshbw {
+    position: absolute;
+    z-index: 3;
+    width: 50%;
+    height: 50%;
+    inset: auto;
+    object-fit: fill;
+    pointer-events: none;
+    cursor: default;
+    user-select: none;
+    filter:
+        drop-shadow(0 0 8px rgba(255, 220, 110, 0.55))
+        drop-shadow(0 0 18px rgba(255, 205, 70, 0.35));
+}
+
+.smallshbw1,
+.smallshbw2,
+.smallshbw3,
+.smallshbw4,
+.smallshc1,
+.smallshc2,
+.smallshc3,
+.smallshc4 {
+    left: 0;
+    top: 0;
+}
+
+.smallshc {
+    position: absolute;
+    z-index: 5;
+    width: 50%;
+    height: 50%;
+    object-fit: fill;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.smallshc.visible {
+    visibility: visible;
+}
+
+.smallshc {
+    position: absolute;
+    z-index: 5;
+    width: 50%;
+    height: 50%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.hidden-target {
+    position: absolute;
+    z-index: 9;
+    width: 10%;
+    height: 24%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#target1 { left: 50.5%; top: 43%; width: 6.5%; height: 9%; }
+#target2 { left: 57.5%; top: 35.5%; width: 3%; height: 4%; }
+#target4 { left: 73.5%; top: 39%; width: 4.5%; height: 6%; }
+#target3 { left: 79.5%; top: 53.5%; width: 8%; height: 13.5%; }
+
+#carouselhitbox {
+    position: absolute;
+    left: 78%;
+    top: 64%;
+    z-index: 8;
+    width: 8%;
+    height: 16%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#fortunecloseuphitbox {
+    position: absolute;
+    left: 18%;
+    top: 31%;
+    z-index: 8;
+    width: 10%;
+    height: 26%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#foresthitbox {
+    position: absolute;
+    left: 10%;
+    top: 18%;
+    z-index: 8;
+    width: 18%;
+    height: 28%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#posttreedialoguebox.marriage-dialogue {
+    height: 6.5%;
+    width: 92%;
+    left: 4%;
+    bottom: 1.5%;
+    padding: 0.5% 1%;
+    font-size: clamp(24px, 1.9vw, 32px);
+    line-height: 1.05;
+    white-space: normal;
+    overflow: visible;
+}
+
+#staffhead img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transform: translateX(-5%);
+}
+
+#staffhead {
+    background-image: url("assets/sky.jpg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Circus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="gamecontainer">
+
+    <div id="homepage" class="scene active">
+
+        <img src="assets/home.png" alt="Homepage">
+
+        <button id="playbutton" type="button">
+            <img src="assets/playbutton.png" alt="Play">
+        </button>
+
+    </div>
+
+    <div id="driveanimation" class="scene">
+        <video id="drivevideo" muted playsinline>
+            <source src="assets/Drive_Animation.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div id="characters" class="scene">
+        <img src="assets/characters.png" alt="Characters">
+        <div id="dialoguebox" contenteditable="true" aria-label="Character dialogue"></div>
+    </div>
+
+    <div id="treefallanimation" class="scene">
+        <video id="treefallvideo" muted playsinline>
+            <source src="assets/Tree_Fall_Animation 2.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div id="posttreecharacters" class="scene">
+        <img src="assets/characters.png" alt="Characters">
+        <div id="posttreedialoguebox" class="dialoguebox" contenteditable="true" aria-label="Character dialogue"></div>
+    </div>
+
+    <div id="forestpath" class="scene">
+        <img src="assets/forestpath.jpg" alt="Forest path">
+        <img id="forestmusic" src="assets/music.png" alt="Music animation" draggable="false">
+        <img id="forestlight" src="assets/light animation.png" alt="Light animation" draggable="false">
+        <button id="foresthitbox" type="button" aria-label="Go to Fortune Teller"></button>
+    </div>
+
+    <div id="fortuneteller" class="scene">
+        <img src="assets/Fortune Teller.jpg" alt="Fortune Teller">
+        <img id="fortunelight" src="assets/light animation.png" alt="Fortune Teller light animation">
+        <button id="fortunecloseuphitbox" type="button" aria-label="Open Fortune Teller close-up"></button>
+    </div>
+
+    <div id="fortunecloseup" class="scene">
+        <img src="assets/fortune teller closeup.jpg" alt="Fortune Teller close-up">
+        <img id="fortuneticket" src="assets/fortuneticket.png" alt="Fortune ticket">
+    </div>
+
+    <div id="charactertatia" class="scene">
+        <img src="assets/charactertatia.jpg" alt="Tatia character scene">
+        <div id="charactertatiadialogue" class="dialoguebox" contenteditable="true" aria-label="Tatia dialogue"></div>
+    </div>
+
+    <div id="carousel" class="scene">
+        <img src="assets/carousel.jpg" alt="Carousel scene">
+        <img id="carousellight" src="assets/light animation.png" alt="Carousel light animation">
+        <button id="carouselhitbox" type="button" aria-label="Carousel hotspot"></button>
+    </div>
+
+    <div id="staffhead" class="scene">
+        <img src="assets/staffheadwhole.PNG" alt="staffhead">
+    </div>
+
+    <div id="carouselhidden" class="scene">
+        <img src="assets/Carousel Hidden Object Scene.png" alt="Carousel hidden object scene">
+        <img class="smallshbw smallshbw1" src="assets/smallshbw1.png" alt="Small SHBW 1">
+        <img class="smallshbw smallshbw2" src="assets/smallshbw2.png" alt="Small SHBW 2">
+        <img class="smallshbw smallshbw3" src="assets/smallshbw3.png" alt="Small SHBW 3">
+        <img class="smallshbw smallshbw4" src="assets/smallshbw4.png" alt="Small SHBW 4">
+        <img class="smallshc smallshc1" src="assets/smallshc1.png" alt="Small SHC 1">
+        <img class="smallshc smallshc2" src="assets/smallshc2.png" alt="Small SHC 2">
+        <img class="smallshc smallshc3" src="assets/smallshc3.png" alt="Small SHC 3">
+        <img class="smallshc smallshc4" src="assets/smallshc4.png" alt="Small SHC 4">
+        <img class="shfound shfound1" src="assets/shfound1.png" alt="Found staff head 1">
+        <img class="shfound shfound2" src="assets/shfound2.png" alt="Found staff head 2">
+        <img class="shfound shfound3" src="assets/shfound3.png" alt="Found staff head 3">
+        <img class="shfound shfound4" src="assets/shfound4.png" alt="Found staff head 4">
+        <button id="target1" class="hidden-target" type="button" aria-label="Find staff head 1"></button>
+        <button id="target2" class="hidden-target" type="button" aria-label="Find staff head 2"></button>
+        <button id="target3" class="hidden-target" type="button" aria-label="Find staff head 3"></button>
+        <button id="target4" class="hidden-target" type="button" aria-label="Find staff head 14"></button>
+    </div>
+
+
+    <button id="backbutton" type="button" aria-label="Go to previous scene">
+        <span aria-hidden="true"></span>
+    </button>
+
+    <button id="skipbutton" type="button" aria-label="Skip to next scene">
+        <span aria-hidden="true"></span>
+    </button>
+
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
